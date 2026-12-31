@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal, StaggerReveal } from "@/components/animations/Reveal";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { TeamContent } from "@/content/types";
 
 interface AboutTeamProps {
@@ -26,7 +27,7 @@ export function AboutTeam({ content }: AboutTeamProps) {
   return (
     <section
       id="team"
-      className="bg-[#FBFBF9] py-16 md:py-24 lg:py-28"
+      className="bg-paper py-16 md:py-24 lg:py-28"
       aria-labelledby="about-team-heading"
     >
       <Container>
@@ -39,7 +40,7 @@ export function AboutTeam({ content }: AboutTeamProps) {
               id="about-team-heading"
               className="font-display text-4xl leading-[1.12] tracking-[-0.02em] text-ink md:text-5xl lg:text-[3.25rem]"
             >
-              {content.title}
+              <TwoToneTitle text={content.title} />
             </h2>
           </Reveal>
           <Reveal delay={0.08}>

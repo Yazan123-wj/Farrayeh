@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/animations/Reveal";
 import { useReducedMotion } from "@/lib/motion";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { ServicesHeroContent } from "@/content/types";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -72,11 +73,11 @@ export function ServicesHero({ content }: ServicesHeroProps) {
       </div>
 
       <div
-        className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/40 to-ink/15"
+        className="absolute inset-0 bg-gradient-to-r from-ink/65 via-ink/30 to-transparent"
         aria-hidden
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-ink/20"
+        className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent"
         aria-hidden
       />
 
@@ -91,7 +92,7 @@ export function ServicesHero({ content }: ServicesHeroProps) {
               id="services-hero-heading"
               className="font-display max-w-[12ch] whitespace-pre-line text-[2.75rem] leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl md:text-6xl lg:text-[4.35rem] lg:leading-[1.05]"
             >
-              {content.headline}
+              <TwoToneTitle text={content.headline} onDark />
             </h1>
           </div>
         </Reveal>
@@ -107,7 +108,7 @@ export function ServicesHero({ content }: ServicesHeroProps) {
                 href={content.cta.href}
                 variant="onAccent"
                 size="md"
-                className="rounded-[6px] bg-white px-7 py-3.5 text-[14px] text-ink hover:bg-ink hover:text-white"
+                className="rounded-[6px] px-7 py-3.5 text-[14px]"
               >
                 {content.cta.label}
               </Button>

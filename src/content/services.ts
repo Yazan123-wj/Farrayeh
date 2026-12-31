@@ -1,3 +1,4 @@
+import { siteFooter, siteNav } from "./site";
 import type { ServicesPageContent } from "./types";
 
 /**
@@ -8,51 +9,18 @@ export async function getServicesContent(): Promise<ServicesPageContent> {
 }
 
 const servicesContent: ServicesPageContent = {
-  nav: {
-    logo: {
-      primary: "Farrayeh",
-      secondary: "Law",
-    },
-    menuLabel: "Menu",
-    cta: { label: "Get In Touch", href: "/contact" },
-    groups: [
-      {
-        title: "Explore",
-        links: [
-          { label: "Home", href: "/" },
-          { label: "Services", href: "/services" },
-          { label: "About", href: "/about" },
-          { label: "Attorney", href: "/attorney" },
-        ],
-      },
-      {
-        title: "Resources",
-        links: [
-          { label: "Blog", href: "/blog" },
-          { label: "Book a consultation", href: "/contact" },
-          { label: "Contact", href: "/contact" },
-        ],
-      },
-    ],
-    featuredImage: {
-      label: "Menu — Farrayeh Law reception desk",
-      src: "/images/reception.png",
-      alt: "Farrayeh Law office reception desk and lobby",
-      width: 1800,
-      height: 1000,
-    },
-  },
+  nav: siteNav,
 
   hero: {
     eyebrow: "Farrayeh Law",
-    headline: "Reliable Legal\nProtection",
+    headline: "Reliable *Legal\nProtection*",
     description:
       "From consultations to representation, Farrayeh delivers clear counsel and dependable advocacy for every stage of your matter.",
     cta: { label: "Contact Us", href: "/contact" },
     image: {
-      label: "Services hero — Farrayeh Law entrance",
-      src: "/images/entrance.png",
-      alt: "Entrance to the Farrayeh Law office",
+      label: "Services hero — scales and gavel on a courtroom desk",
+      src: "/images/courtroom.webp",
+      alt: "Scales and gavel on a courtroom desk",
       width: 1800,
       height: 1100,
     },
@@ -113,7 +81,7 @@ const servicesContent: ServicesPageContent = {
 
   benefits: {
     label: "Benefits",
-    title: "Discover our benefits",
+    title: "Discover *our benefits*",
     description:
       "Secure counsel with clear timelines and tailored options. Enjoy the flexibility of guidance shaped around your needs.",
     cta: { label: "Contact Us", href: "/contact" },
@@ -151,7 +119,7 @@ const servicesContent: ServicesPageContent = {
 
   faq: {
     label: "FAQs",
-    title: "Frequently asked questions",
+    title: "Frequently *asked questions*",
     description:
       "Find answers to your questions about our legal services and how we work with clients.",
     contactTitle: "Still have questions?",
@@ -192,49 +160,18 @@ const servicesContent: ServicesPageContent = {
   },
 
   cta: {
-    title: "Get in Touch",
+    title: "Get *in Touch*",
     description:
       "Tell us about your matter. We’ll respond with clear next steps and how we can help.",
     cta: { label: "Contact Us", href: "/contact" },
     image: {
-      label: "Services CTA — Farrayeh Law reception",
-      src: "/images/reception.png",
+      label: "Services CTA — Farrayeh Law reception desk",
+      src: "/images/reception.webp",
       alt: "Farrayeh Law office reception desk and lobby",
       width: 1800,
       height: 1000,
     },
   },
 
-  footer: {
-    logo: {
-      primary: "Farrayeh",
-      secondary: "Law",
-    },
-    tagline:
-      "Innovative strategies paired with outstanding service. Our expertise and talent are tailored to meet your evolving needs.",
-    copyright: "Copyright © 2025",
-    wordmark: "Farrayeh law firm",
-    columns: [
-      {
-        title: "Explore",
-        links: [
-          { label: "Home", href: "/" },
-          { label: "Services", href: "/services" },
-          { label: "About", href: "/about" },
-          { label: "Attorney", href: "/attorney" },
-        ],
-      },
-      {
-        title: "Resources",
-        links: [
-          { label: "Blog", href: "/blog" },
-          { label: "Book a consultation", href: "/contact" },
-        ],
-      },
-      {
-        title: "Contact",
-        links: [{ label: "Contact", href: "/contact" }],
-      },
-    ],
-  },
+  footer: siteFooter,
 };

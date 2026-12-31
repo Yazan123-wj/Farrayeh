@@ -1,3 +1,4 @@
+import { siteFooter, siteNav } from "./site";
 import type { HomePageContent } from "./types";
 
 /**
@@ -9,47 +10,14 @@ export async function getHomeContent(): Promise<HomePageContent> {
 }
 
 const homeContent: HomePageContent = {
-  nav: {
-    logo: {
-      primary: "Farrayeh",
-      secondary: "Law",
-    },
-    menuLabel: "Menu",
-    cta: { label: "Get In Touch", href: "/contact" },
-    groups: [
-      {
-        title: "Explore",
-        links: [
-          { label: "Home", href: "#" },
-          { label: "Services", href: "/services" },
-          { label: "About", href: "/about" },
-          { label: "Attorney", href: "/attorney" },
-        ],
-      },
-      {
-        title: "Resources",
-        links: [
-          { label: "Blog", href: "/blog" },
-          { label: "Book a consultation", href: "/contact" },
-          { label: "Contact", href: "/contact" },
-        ],
-      },
-    ],
-    featuredImage: {
-      label: "Menu — Farrayeh Law reception desk",
-      src: "/images/reception.png",
-      alt: "Farrayeh Law office reception desk and lobby",
-      width: 1800,
-      height: 1000,
-    },
-  },
+  nav: siteNav,
 
   hero: {
     eyebrow: "Farrayeh Law",
-    headline: "Your perfect policy,\nfast & affordable",
+    headline: "Your perfect policy,\n*fast & affordable*",
     description:
       "Get a free quote in under 2 minutes. Experience peace of mind with our reliable insurance options.",
-    cta: { label: "Book a consultation", href: "/contact" },
+    cta: { label: "Book a consultation", href: "/book-consultation" },
     image: {
       label: "Hero — Farrayeh Law office entrance",
       src: "/videos/hero.mp4",
@@ -61,7 +29,7 @@ const homeContent: HomePageContent = {
 
   statistic: {
     label: "Statistic",
-    title: "Proven results, trusted coverage",
+    title: "Proven results, *trusted coverage*",
     description:
       "We don't just promise reliability — we deliver it. Thousands of individuals, families, and businesses trust us to protect what matters most. Our data tells the story",
     metrics: [
@@ -79,9 +47,9 @@ const homeContent: HomePageContent = {
       },
     ],
     image: {
-      label: "Statistic — justice scales in the office",
-      src: "/images/scales.png",
-      alt: "Brass justice scales on a shelf at Farrayeh Law",
+      label: "Statistic — Statue of Lady Justice holding scales",
+      src: "/images/lady-justice.webp",
+      alt: "Statue of Lady Justice holding scales",
       width: 1200,
       height: 1600,
     },
@@ -89,7 +57,7 @@ const homeContent: HomePageContent = {
 
   services: {
     label: "Our Services",
-    title: "Your Partner in Smart,\nReliable Insurance Protection",
+    title: "Your Partner in Smart,\n*Reliable Insurance Protection*",
     description:
       "We make it easy to protect what matters most. From health and life insurance to vehicle and property coverage, we offer smart, flexible plans designed to fit your needs and budget.",
     viewAll: { label: "View All", href: "#services" },
@@ -129,15 +97,15 @@ const homeContent: HomePageContent = {
     ],
     images: [
       {
-        label: "Services — statue of a person reading",
-        src: "/images/statue-reader.png",
-        alt: "Statue of a person reading in the Farrayeh Law office",
+        label: "Services — justice scales at Farrayeh Law",
+        src: "/images/scales.webp",
+        alt: "Brass justice scales on a shelf at Farrayeh Law",
         width: 1200,
         height: 1600,
       },
       {
-        label: "Services — scales and Arabic calligraphy wall art",
-        src: "/images/calligraphy.png",
+        label: "Services — Wall art with justice scales and Arabic calligraphy at Farrayeh Law",
+        src: "/images/calligraphy.webp",
         alt: "Wall art with justice scales and Arabic calligraphy at Farrayeh Law",
         width: 1200,
         height: 1600,
@@ -147,7 +115,7 @@ const homeContent: HomePageContent = {
 
   testimonials: {
     label: "Team Members",
-    title: "Meet the people behind Farrayeh.",
+    title: "Meet the people *behind Farrayeh.*",
     description:
       "Our lawyers and consultants bring clarity, care, and experience to every matter. Get to know the team dedicated to protecting your rights and guiding you forward.",
     cta: { label: "Contact Us", href: "/contact" },
@@ -213,7 +181,7 @@ const homeContent: HomePageContent = {
 
   trust: {
     label: "Trust",
-    title: "Why choose us?",
+    title: "Why *choose us?*",
     description:
       "We prioritize your peace of mind with reliable coverage options. Our dedicated team is here to support you every step of the way.",
     features: [
@@ -232,7 +200,7 @@ const homeContent: HomePageContent = {
     ],
     image: {
       label: "Trust — modern lounge at Farrayeh Law",
-      src: "/images/lounge.png",
+      src: "/images/lounge.webp",
       alt: "Modern lounge seating inside the Farrayeh Law office",
       width: 1200,
       height: 1600,
@@ -241,7 +209,7 @@ const homeContent: HomePageContent = {
 
   solutions: {
     label: "Solutions",
-    title: "Experience Insurance Solutions Designed to Fit Your Unique Needs",
+    title: "Experience Insurance Solutions *Designed to Fit Your Unique Needs*",
     cta: { label: "Contact Us", href: "/contact" },
     footer: "Explore our diverse range of insurance products today.",
     items: [
@@ -265,8 +233,8 @@ const homeContent: HomePageContent = {
       },
     ],
     image: {
-      label: "Solutions — rooftop patio city view",
-      src: "/images/rooftop.png",
+      label: "Solutions — Rooftop patio overlooking the city at Farrayeh Law",
+      src: "/images/rooftop.webp",
       alt: "Rooftop patio overlooking the city at Farrayeh Law",
       width: 1800,
       height: 1000,
@@ -275,7 +243,7 @@ const homeContent: HomePageContent = {
 
   blog: {
     label: "Blog",
-    title: "Insurance insights and tips",
+    title: "Insurance *insights and tips*",
     viewAll: { label: "View All", href: "/blog" },
     posts: [
       {
@@ -285,9 +253,9 @@ const homeContent: HomePageContent = {
         excerpt: "Explore how to choose the right coverage for you.",
         href: "#blog",
         image: {
-          label: "Blog — statue of a person reading",
-          src: "/images/statue-reader.png",
-          alt: "Statue of a person reading in the Farrayeh Law office",
+          label: "Blog — Courthouse pediment and columns",
+          src: "/images/courthouse.webp",
+          alt: "Courthouse pediment and columns",
           width: 1200,
           height: 1600,
         },
@@ -299,9 +267,9 @@ const homeContent: HomePageContent = {
         excerpt: "Essential tips to ensure your home is properly covered.",
         href: "#blog",
         image: {
-          label: "Blog — justice scales at Farrayeh Law",
-          src: "/images/scales.png",
-          alt: "Brass justice scales on a shelf at Farrayeh Law",
+          label: "Blog — Modern building facade against a clear sky",
+          src: "/images/facade.webp",
+          alt: "Modern building facade against a clear sky",
           width: 1200,
           height: 1600,
         },
@@ -313,9 +281,9 @@ const homeContent: HomePageContent = {
         excerpt: "Explore how to choose the right coverage for you.",
         href: "#blog",
         image: {
-          label: "Blog — security room at Farrayeh Law",
-          src: "/images/security-room.png",
-          alt: "Office room with artwork and security monitors at Farrayeh Law",
+          label: "Blog — Scales of justice on a courtroom desk",
+          src: "/images/scales-bright.webp",
+          alt: "Scales of justice on a courtroom desk",
           width: 1200,
           height: 1600,
         },
@@ -324,49 +292,18 @@ const homeContent: HomePageContent = {
   },
 
   cta: {
-    title: "Get in Touch",
+    title: "Get *in Touch*",
     description:
       "You can also use the feedback form below to reach out to us directly through our website.",
     cta: { label: "Contact Us", href: "/contact" },
     image: {
       label: "CTA — Farrayeh Law reception desk",
-      src: "/images/reception.png",
+      src: "/images/reception.webp",
       alt: "Farrayeh Law office reception desk and lobby",
       width: 1800,
       height: 1000,
     },
   },
 
-  footer: {
-    logo: {
-      primary: "Farrayeh",
-      secondary: "Law",
-    },
-    tagline:
-      "Innovative strategies paired with outstanding service. Our expertise and talent are tailored to meet your evolving needs.",
-    copyright: "Copyright © 2025",
-    wordmark: "Farrayeh law firm",
-    columns: [
-      {
-        title: "Explore",
-        links: [
-          { label: "Home", href: "#" },
-          { label: "Services", href: "/services" },
-          { label: "About", href: "/about" },
-          { label: "Attorney", href: "/attorney" },
-        ],
-      },
-      {
-        title: "Resources",
-        links: [
-          { label: "Blog", href: "/blog" },
-          { label: "Book a consultation", href: "/contact" },
-        ],
-      },
-      {
-        title: "Contact",
-        links: [{ label: "Contact", href: "/contact" }],
-      },
-    ],
-  },
+  footer: siteFooter,
 };

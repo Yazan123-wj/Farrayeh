@@ -1,3 +1,4 @@
+import { siteFooter, siteNav } from "./site";
 import type { AboutPageContent } from "./types";
 
 /**
@@ -9,50 +10,17 @@ export async function getAboutContent(): Promise<AboutPageContent> {
 }
 
 const aboutContent: AboutPageContent = {
-  nav: {
-    logo: {
-      primary: "Farrayeh",
-      secondary: "Law",
-    },
-    menuLabel: "Menu",
-    cta: { label: "Get In Touch", href: "/contact" },
-    groups: [
-      {
-        title: "Explore",
-        links: [
-          { label: "Home", href: "/" },
-          { label: "Services", href: "/services" },
-          { label: "About", href: "/about" },
-          { label: "Attorney", href: "/attorney" },
-        ],
-      },
-      {
-        title: "Resources",
-        links: [
-          { label: "Blog", href: "/blog" },
-          { label: "Book a consultation", href: "/contact" },
-          { label: "Contact", href: "/contact" },
-        ],
-      },
-    ],
-    featuredImage: {
-      label: "Menu — Farrayeh Law reception desk",
-      src: "/images/reception.png",
-      alt: "Farrayeh Law office reception desk and lobby",
-      width: 1800,
-      height: 1000,
-    },
-  },
+  nav: siteNav,
 
   hero: {
     eyebrow: "About Us",
-    headline: "Your long-term legal partner, every step of the way.",
+    headline: "Your long-term legal partner, *every step of the way.*",
     description:
       "Farrayeh is built on clarity, care, and results. We guide individuals and businesses through complex matters with trusted advocacy.",
     cta: { label: "Get In Touch", href: "/contact" },
     image: {
       label: "About hero — Farrayeh Law entrance",
-      src: "/images/entrance.png",
+      src: "/images/entrance.webp",
       alt: "Entrance to the Farrayeh Law office",
       width: 1800,
       height: 1000,
@@ -61,7 +29,7 @@ const aboutContent: AboutPageContent = {
 
   story: {
     label: "About Us",
-    title: "Trusted since day one",
+    title: "Trusted *since day one*",
     description:
       "From our first consultation to every matter that follows, we stay focused on clear advice, strong representation, and lasting client relationships.",
     metrics: [
@@ -92,7 +60,7 @@ const aboutContent: AboutPageContent = {
     ],
     image: {
       label: "About story — Farrayeh Law lounge",
-      src: "/images/lounge.png",
+      src: "/images/lounge.webp",
       alt: "Modern lounge seating inside the Farrayeh Law office",
       width: 1200,
       height: 1400,
@@ -101,7 +69,7 @@ const aboutContent: AboutPageContent = {
 
   team: {
     label: "Team",
-    title: "Our Team",
+    title: "Our *Team*",
     description:
       "Meet the lawyers and consultants who bring experience, precision, and care to every case.",
     members: [
@@ -162,7 +130,7 @@ const aboutContent: AboutPageContent = {
 
   why: {
     label: "Why Us",
-    title: "Why choose us?",
+    title: "Why *choose us?*",
     description:
       "We combine deep legal expertise with a client-first approach — so you always know where you stand and what comes next.",
     features: [
@@ -181,7 +149,7 @@ const aboutContent: AboutPageContent = {
     ],
     image: {
       label: "Why choose us — Farrayeh Law office art",
-      src: "/images/calligraphy.png",
+      src: "/images/calligraphy.webp",
       alt: "Wall art with Arabic calligraphy and scales of justice at Farrayeh Law",
       width: 1000,
       height: 1400,
@@ -189,49 +157,18 @@ const aboutContent: AboutPageContent = {
   },
 
   cta: {
-    title: "Get in Touch",
+    title: "Get *in Touch*",
     description:
       "Ready to talk? Reach out and we’ll help you take the next step with confidence.",
     cta: { label: "Contact Us", href: "/contact" },
     image: {
       label: "About CTA — Farrayeh Law reception",
-      src: "/images/reception.png",
+      src: "/images/reception.webp",
       alt: "Farrayeh Law office reception desk and lobby",
       width: 1800,
       height: 1000,
     },
   },
 
-  footer: {
-    logo: {
-      primary: "Farrayeh",
-      secondary: "Law",
-    },
-    tagline:
-      "Innovative strategies paired with outstanding service. Our expertise and talent are tailored to meet your evolving needs.",
-    copyright: "Copyright © 2025",
-    wordmark: "Farrayeh law firm",
-    columns: [
-      {
-        title: "Explore",
-        links: [
-          { label: "Home", href: "/" },
-          { label: "Services", href: "/services" },
-          { label: "About", href: "/about" },
-          { label: "Attorney", href: "/attorney" },
-        ],
-      },
-      {
-        title: "Resources",
-        links: [
-          { label: "Blog", href: "/blog" },
-          { label: "Book a consultation", href: "/contact" },
-        ],
-      },
-      {
-        title: "Contact",
-        links: [{ label: "Contact", href: "/contact" }],
-      },
-    ],
-  },
+  footer: siteFooter,
 };

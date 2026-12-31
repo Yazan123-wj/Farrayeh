@@ -1,3 +1,4 @@
+import { siteFooter, siteNav } from "./site";
 import type { AttorneyPageContent } from "./types";
 
 /**
@@ -8,46 +9,13 @@ export async function getAttorneyContent(): Promise<AttorneyPageContent> {
 }
 
 const attorneyContent: AttorneyPageContent = {
-  nav: {
-    logo: {
-      primary: "Farrayeh",
-      secondary: "Law",
-    },
-    menuLabel: "Menu",
-    cta: { label: "Get In Touch", href: "/contact" },
-    groups: [
-      {
-        title: "Explore",
-        links: [
-          { label: "Home", href: "/" },
-          { label: "Services", href: "/services" },
-          { label: "About", href: "/about" },
-          { label: "Attorney", href: "/attorney" },
-        ],
-      },
-      {
-        title: "Resources",
-        links: [
-          { label: "Blog", href: "/blog" },
-          { label: "Book a consultation", href: "/contact" },
-          { label: "Contact", href: "/contact" },
-        ],
-      },
-    ],
-    featuredImage: {
-      label: "Menu — Farrayeh Law reception desk",
-      src: "/images/reception.png",
-      alt: "Farrayeh Law office reception desk and lobby",
-      width: 1800,
-      height: 1000,
-    },
-  },
+  nav: siteNav,
 
   hero: {
     role: "Lead Counsel · Founding Partner",
-    name: "Qassim Farrayeh",
+    name: "Qassim *Farrayeh*",
     quote: "Precision is the currency of trust.",
-    cta: { label: "Book a consultation", href: "/contact" },
+    cta: { label: "Book a consultation", href: "/book-consultation" },
     image: {
       label: "Attorney — Qassim Farrayeh",
       src: "/images/testimonials/james.png",
@@ -70,7 +38,7 @@ const attorneyContent: AttorneyPageContent = {
   credentials: {
     number: "02",
     label: "Credentials",
-    title: "Credentials & recognition.",
+    title: "Credentials *& recognition.*",
     items: [
       {
         id: "education",
@@ -108,7 +76,7 @@ const attorneyContent: AttorneyPageContent = {
   focus: {
     number: "03",
     label: "Focus",
-    title: "Where Qassim practices.",
+    title: "Where *Qassim practices.*",
     items: [
       { id: "corporate", title: "Corporate Law" },
       { id: "ma", title: "Mergers & Acquisitions" },
@@ -120,49 +88,18 @@ const attorneyContent: AttorneyPageContent = {
   },
 
   cta: {
-    title: "Get in Touch",
+    title: "Get *in Touch*",
     description:
       "Ready to discuss your matter with Lead Counsel? Book a consultation and we’ll respond with clear next steps.",
-    cta: { label: "Book a consultation", href: "/contact" },
+    cta: { label: "Book a consultation", href: "/book-consultation" },
     image: {
       label: "Attorney CTA — Farrayeh Law scales",
-      src: "/images/scales.png",
+      src: "/images/scales.webp",
       alt: "Justice scales at Farrayeh Law",
       width: 1800,
       height: 1000,
     },
   },
 
-  footer: {
-    logo: {
-      primary: "Farrayeh",
-      secondary: "Law",
-    },
-    tagline:
-      "Innovative strategies paired with outstanding service. Our expertise and talent are tailored to meet your evolving needs.",
-    copyright: "Copyright © 2025",
-    wordmark: "Farrayeh law firm",
-    columns: [
-      {
-        title: "Explore",
-        links: [
-          { label: "Home", href: "/" },
-          { label: "Services", href: "/services" },
-          { label: "About", href: "/about" },
-          { label: "Attorney", href: "/attorney" },
-        ],
-      },
-      {
-        title: "Resources",
-        links: [
-          { label: "Blog", href: "/blog" },
-          { label: "Book a consultation", href: "/contact" },
-        ],
-      },
-      {
-        title: "Contact",
-        links: [{ label: "Contact", href: "/contact" }],
-      },
-    ],
-  },
+  footer: siteFooter,
 };

@@ -12,7 +12,7 @@ import { getContactContent } from "@/content/contact";
 export const metadata: Metadata = {
   title: "Contact — Farrayeh Law",
   description:
-    "Book a consultation or contact Farrayeh Law. Reach our team for clear guidance and next steps.",
+    "Contact Farrayeh Law. Reach our team for clear guidance and next steps.",
 };
 
 export default async function ContactPageRoute() {
@@ -22,7 +22,7 @@ export default async function ContactPageRoute() {
     <>
       <Navbar content={content.nav} />
       <main id="contact">
-        <section className="bg-[#FBFBF9] pt-10 md:pt-12 lg:pt-14">
+        <section className="bg-paper pt-10 md:pt-12 lg:pt-14">
           <Container>
             <ContactHero content={content.hero} />
             <ContactForm content={content.form} />

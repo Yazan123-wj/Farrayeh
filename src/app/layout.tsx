@@ -1,19 +1,43 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import localFont from "next/font/local";
 import { SmoothScrollProvider } from "@/components/animations/SmoothScrollProvider";
 import { PageLoader } from "@/components/animations/PageLoader";
 import "./globals.css";
 
-const body = DM_Sans({
+const body = localFont({
+  src: [
+    {
+      path: "./fonts/dm-sans-latin.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/dm-sans-latin-ext.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const display = Fraunces({
+const display = localFont({
+  src: [
+    {
+      path: "./fonts/fraunces-latin.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/fraunces-latin-ext.woff2",
+      weight: "400 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
@@ -34,7 +58,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className="min-h-full bg-[#FBFBF9] font-sans text-ink antialiased"
+        className="min-h-full bg-paper font-sans text-ink antialiased"
         suppressHydrationWarning
       >
         <PageLoader />

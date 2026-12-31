@@ -27,12 +27,12 @@ interface ButtonProps {
 }
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-white hover:bg-accent-hover",
-  dark: "bg-ink text-white hover:bg-accent",
+  primary: "bg-navy text-white hover:bg-ink",
+  dark: "bg-navy text-white hover:bg-ink",
   outline:
     "bg-transparent text-ink border border-ink/20 hover:border-accent hover:text-accent",
   ghost: "bg-transparent text-ink hover:text-accent",
-  onAccent: "bg-ink text-white hover:bg-white hover:text-ink",
+  onAccent: "bg-navy text-white hover:bg-ink",
 };
 
 const sizes: Record<ButtonSize, string> = {

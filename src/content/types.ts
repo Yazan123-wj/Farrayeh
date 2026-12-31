@@ -387,3 +387,56 @@ export interface ContactPageContent {
   };
   footer: FooterContent;
 }
+
+export interface FormPageHero {
+  label: string;
+  title: string;
+  description: string;
+  image: MediaAsset;
+}
+
+export interface BookingPageContent {
+  nav: SiteNav;
+  hero: FormPageHero;
+  form: {
+    submitLabel: string;
+    successMessage: string;
+    fields: {
+      firstName: ContactFormFieldCopy;
+      lastName: ContactFormFieldCopy;
+      phone: ContactFormFieldCopy;
+      email: ContactFormFieldCopy;
+      matter: ContactFormFieldCopy;
+      date: ContactFormFieldCopy;
+      time: ContactFormFieldCopy;
+      details: ContactFormFieldCopy;
+    };
+    matters: string[];
+    times: string[];
+  };
+  footer: FooterContent;
+}
+
+export interface InternshipsPageContent {
+  nav: SiteNav;
+  hero: FormPageHero;
+  form: {
+    submitLabel: string;
+    successMessage: string;
+    fields: {
+      firstName: ContactFormFieldCopy;
+      lastName: ContactFormFieldCopy;
+      phone: ContactFormFieldCopy;
+      email: ContactFormFieldCopy;
+      university: ContactFormFieldCopy;
+      major: ContactFormFieldCopy;
+      year: ContactFormFieldCopy;
+      startDate: ContactFormFieldCopy;
+      area: ContactFormFieldCopy;
+      cv: ContactFormFieldCopy;
+      message: ContactFormFieldCopy;
+    };
+    areas: string[];
+  };
+  footer: FooterContent;
+}

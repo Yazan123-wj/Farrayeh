@@ -13,6 +13,8 @@ interface HeroParallaxMediaProps {
   asset: MediaAsset;
   /** Optional still frame shown before the video loads / for reduced motion */
   poster?: string;
+  /** Fill the parent as a background, without the curtain wipe */
+  background?: boolean;
 }
 
 function isVideoSrc(src: string) {
@@ -23,7 +25,11 @@ function isVideoSrc(src: string) {
  * Full-bleed hero media with a scrubbed curtain wipe (works both scroll
  * directions) plus gentle parallax on the media itself.
  */
-export function HeroParallaxMedia({ asset, poster }: HeroParallaxMediaProps) {
+export function HeroParallaxMedia({
+  asset,
+  poster,
+  background = false,
+}: HeroParallaxMediaProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const curtainRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
@@ -38,23 +44,25 @@ export function HeroParallaxMedia({ asset, poster }: HeroParallaxMediaProps) {
     if (!wrap || !curtain || !media || reducedMotion) return;
 
     const ctx = gsap.context(() => {
-      gsap.set(curtain, {
-        clipPath: "inset(100% 0% 0% 0%)",
-        WebkitClipPath: "inset(100% 0% 0% 0%)",
-      });
+      if (!background) {
+        gsap.set(curtain, {
+          clipPath: "inset(100% 0% 0% 0%)",
+          WebkitClipPath: "inset(100% 0% 0% 0%)",
+        });
 
-      // Curtain lift — scrubbed so scrolling back closes it again
-      gsap.to(curtain, {
-        clipPath: "inset(0% 0% 0% 0%)",
-        WebkitClipPath: "inset(0% 0% 0% 0%)",
-        ease: "none",
-        scrollTrigger: {
-          trigger: wrap,
-          start: "top 88%",
-          end: "top 38%",
-          scrub: 0.7,
-        },
-      });
+        // Curtain lift — scrubbed so scrolling back closes it again
+        gsap.to(curtain, {
+          clipPath: "inset(0% 0% 0% 0%)",
+          WebkitClipPath: "inset(0% 0% 0% 0%)",
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap,
+            start: "top 88%",
+            end: "top 38%",
+            scrub: 0.7,
+          },
+        });
+      }
 
       gsap.fromTo(
         media,
@@ -73,7 +81,7 @@ export function HeroParallaxMedia({ asset, poster }: HeroParallaxMediaProps) {
     }, wrap);
 
     return () => ctx.revert();
-  }, [reducedMotion]);
+  }, [reducedMotion, background]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -98,7 +106,11 @@ export function HeroParallaxMedia({ asset, poster }: HeroParallaxMediaProps) {
   return (
     <div
       ref={wrapRef}
-      className="relative aspect-[16/10] w-full md:aspect-[2.15/1]"
+      className={
+        background
+          ? "absolute inset-0"
+          : "relative aspect-[16/10] w-full md:aspect-[2.15/1]"
+      }
     >
       <div
         ref={curtainRef}

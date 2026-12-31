@@ -34,7 +34,7 @@ export function Footer({ content }: FooterProps) {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-sm text-white/75 transition-colors hover:text-accent"
+                        className="text-sm text-white/75 transition-colors hover:text-accent-light"
                       >
                         {link.label}
                       </Link>

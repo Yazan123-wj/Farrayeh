@@ -6,6 +6,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { TextLink } from "@/components/ui/TextLink";
 import { Reveal, StaggerReveal } from "@/components/animations/Reveal";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { ServicesContent } from "@/content/types";
 
 interface ServicesProps {
@@ -19,7 +20,7 @@ export function Services({ content }: ServicesProps) {
   return (
     <section
       id="services"
-      className="bg-[#FBFBF9] py-16 md:py-24"
+      className="bg-paper py-16 md:py-24"
       aria-labelledby="services-heading"
     >
       <Container>
@@ -30,7 +31,7 @@ export function Services({ content }: ServicesProps) {
               id="services-heading"
               className="font-display whitespace-pre-line text-3xl leading-[1.15] tracking-[-0.02em] text-ink md:text-4xl lg:text-[2.75rem]"
             >
-              {content.title}
+              <TwoToneTitle text={content.title} />
             </h2>
             <p className="mt-5 max-w-xl text-[15px] leading-[1.7] text-muted md:mt-6 md:text-base md:leading-[1.75]">
               {content.description}

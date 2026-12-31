@@ -138,7 +138,7 @@ export function Navbar({ content }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white">
-      <Container className="relative z-50 grid h-[4.25rem] grid-cols-[1fr_auto_1fr] items-center md:h-[4.75rem]">
+      <Container className="relative z-50 grid h-[4.25rem] px-6 grid-cols-[1fr_auto_1fr] items-center md:h-[4.75rem]">
         <div className="justify-self-start">
           <button
             type="button"
@@ -178,9 +178,8 @@ export function Navbar({ content }: NavbarProps) {
             size="sm"
             reveal={false}
             className="inline-flex px-4 py-2.5 text-[13px] sm:hidden"
-            ariaLabel={content.cta.label}
           >
-            Contact
+            {content.cta.label}
           </Button>
         </div>
       </Container>
@@ -208,7 +207,7 @@ export function Navbar({ content }: NavbarProps) {
           <Container className="py-7 md:py-8 lg:py-9">
             <div
               ref={contentRef}
-              className="grid items-center gap-8 lg:grid-cols-[1fr_0.85fr] lg:gap-12 xl:gap-14"
+              className="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-16"
             >
               {/* Link columns */}
               <div className="grid grid-cols-2 gap-8 sm:gap-12">
@@ -235,17 +234,17 @@ export function Navbar({ content }: NavbarProps) {
                 ))}
               </div>
 
-              {/* Featured image — compact, sharp corners */}
+              {/* Featured image — 4:3 crop centred on the lounge seating */}
               <div
                 data-menu-group
-                className="relative mx-auto aspect-[16/10] w-full max-w-md overflow-hidden rounded-none lg:mx-0 lg:max-w-none lg:h-[180px] lg:w-full lg:aspect-auto xl:h-[200px]"
+                className="relative aspect-[4/3] w-full max-w-md overflow-hidden shadow-soft lg:w-[380px]"
               >
                 <Image
                   src={content.featuredImage.src}
                   alt={content.featuredImage.alt}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 380px"
+                  className="object-cover object-center"
                   priority={false}
                 />
               </div>

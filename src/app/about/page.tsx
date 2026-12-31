@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { Statistic } from "@/components/sections/Statistic";
+import { AboutHero } from "@/components/sections/AboutHero";
+import { AboutStats } from "@/components/sections/AboutStats";
 import { AboutTeam } from "@/components/sections/AboutTeam";
-import { Trust } from "@/components/sections/Trust";
-import { AboutCTA } from "@/components/sections/AboutCTA";
+import { AboutValues } from "@/components/sections/AboutValues";
+import { AboutContact } from "@/components/sections/AboutContact";
 import { getAboutContent } from "@/content/about";
 
 export const metadata: Metadata = {
@@ -21,11 +21,11 @@ export default async function AboutPage() {
     <>
       <Navbar content={content.nav} />
       <main>
-        <Hero content={content.hero} accentEyebrow />
-        <Statistic content={content.story} accentLabel />
+        <AboutHero content={content.hero} />
+        <AboutStats content={content.story} />
         <AboutTeam content={content.team} />
-        <Trust content={content.why} accentLabel />
-        <AboutCTA content={content.cta} />
+        <AboutValues content={content.why} />
+        <AboutContact content={content.cta} />
       </main>
       <Footer content={content.footer} />
     </>

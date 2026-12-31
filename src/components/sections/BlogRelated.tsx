@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { TextLink } from "@/components/ui/TextLink";
 import { Reveal, StaggerReveal } from "@/components/animations/Reveal";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { BlogRelatedContent } from "@/content/types";
 
 interface BlogRelatedProps {
@@ -17,8 +18,8 @@ export function BlogRelated({ content, curtain = false }: BlogRelatedProps) {
     <section
       className={
         curtain
-          ? "relative z-10 -mb-[100svh] bg-[#FBFBF9] py-16 md:py-20 lg:py-24"
-          : "bg-[#FBFBF9] py-16 md:py-20 lg:py-24"
+          ? "relative z-10 -mb-[100svh] bg-paper py-16 md:py-20 lg:py-24"
+          : "bg-paper py-16 md:py-20 lg:py-24"
       }
       aria-labelledby="related-heading"
     >
@@ -36,7 +37,7 @@ export function BlogRelated({ content, curtain = false }: BlogRelatedProps) {
                 id="related-heading"
                 className="font-display max-w-xl text-3xl leading-[1.15] tracking-[-0.02em] text-ink md:text-4xl lg:text-[2.85rem]"
               >
-                {content.title}
+                <TwoToneTitle text={content.title} />
               </h2>
             </Reveal>
             <div className="mt-7 md:mt-8">

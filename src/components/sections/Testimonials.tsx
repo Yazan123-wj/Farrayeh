@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/animations/Reveal";
 import { useReducedMotion } from "@/lib/motion";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { Testimonial, TestimonialsContent } from "@/content/types";
 
 interface TestimonialsProps {
@@ -54,7 +55,7 @@ export function Testimonials({ content }: TestimonialsProps) {
   return (
     <section
       id="team"
-      className="overflow-hidden bg-[#FBFBF9] py-16 md:py-24 lg:py-28"
+      className="overflow-hidden bg-paper py-16 md:py-24 lg:py-28"
       aria-labelledby="team-heading"
     >
       <Container>
@@ -69,7 +70,7 @@ export function Testimonials({ content }: TestimonialsProps) {
                 id="team-heading"
                 className="font-display text-4xl leading-[1.12] tracking-[-0.02em] text-ink md:text-5xl lg:text-[3.25rem] xl:text-[3.5rem]"
               >
-                {content.title}
+                <TwoToneTitle text={content.title} />
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
@@ -145,7 +146,7 @@ function TestimonialSlide({
 
       {/* Blue curtain — quote only, slides in from the left */}
       <div
-        className="absolute inset-0 z-20 flex translate-x-[-101%] flex-col justify-center bg-accent p-5 pb-24 text-white transition-transform duration-500 ease-out group-hover:translate-x-0 group-focus-within:translate-x-0 md:p-6 md:pb-28 lg:p-7"
+        className="absolute inset-0 z-20 flex translate-x-[-101%] flex-col justify-center bg-accent-hover p-5 pb-24 text-white transition-transform duration-500 ease-out group-hover:translate-x-0 group-focus-within:translate-x-0 md:p-6 md:pb-28 lg:p-7"
         aria-hidden
       >
         <QuoteIcon className="absolute left-5 top-5 md:left-6 md:top-6" />

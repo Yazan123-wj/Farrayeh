@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/animations/Reveal";
 import { cn } from "@/lib/cn";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { ServicesFaqContent } from "@/content/types";
 
 interface ServicesFAQProps {
@@ -17,7 +18,7 @@ export function ServicesFAQ({ content }: ServicesFAQProps) {
   return (
     <section
       id="faq"
-      className="bg-[#FBFBF9] py-16 md:py-24 lg:py-28"
+      className="bg-paper py-16 md:py-24 lg:py-28"
       aria-labelledby="faq-heading"
     >
       <Container>
@@ -32,7 +33,7 @@ export function ServicesFAQ({ content }: ServicesFAQProps) {
                 id="faq-heading"
                 className="font-display text-4xl leading-[1.12] tracking-[-0.02em] text-ink md:text-5xl lg:text-[3.15rem]"
               >
-                {content.title}
+                <TwoToneTitle text={content.title} />
               </h2>
               <p className="mt-5 max-w-sm text-[15px] leading-[1.7] text-muted md:mt-6 md:text-base md:leading-[1.75]">
                 {content.description}
@@ -41,7 +42,7 @@ export function ServicesFAQ({ content }: ServicesFAQProps) {
 
             <Reveal delay={0.1} className="mt-10 lg:mt-auto lg:pt-12">
               {/* Reference layout: text left · button right, light fill, 2px radius */}
-              <div className="flex flex-col gap-6 rounded-[2px] bg-[#efefef] p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-7 md:p-8">
+              <div className="flex flex-col gap-6 rounded-[2px] bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-7 md:p-8">
                 <div className="min-w-0">
                   <h3 className="font-display text-xl tracking-tight text-ink md:text-2xl">
                     {content.contactTitle}
@@ -86,8 +87,8 @@ export function ServicesFAQ({ content }: ServicesFAQProps) {
                         className={cn(
                           "mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border transition-colors",
                           isOpen
-                            ? "border-accent bg-accent text-white"
-                            : "border-[#e5e5e5] bg-white text-ink/50 group-hover:border-ink/30 group-hover:text-ink",
+                            ? "border-navy bg-navy text-white"
+                            : "border-border bg-white text-ink/50 group-hover:border-ink/30 group-hover:text-ink",
                         )}
                         aria-hidden
                       >

@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/animations/Reveal";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { BlogPageHeroContent } from "@/content/types";
 
 interface BlogPageHeroProps {
@@ -9,7 +10,7 @@ interface BlogPageHeroProps {
 export function BlogPageHero({ content }: BlogPageHeroProps) {
   return (
     <section
-      className="bg-[#FBFBF9] pt-8 md:pt-10 lg:pt-12"
+      className="bg-paper pt-8 md:pt-10 lg:pt-12"
       aria-labelledby="blog-page-heading"
     >
       <Container>
@@ -22,7 +23,7 @@ export function BlogPageHero({ content }: BlogPageHeroProps) {
               id="blog-page-heading"
               className="font-display text-[2.75rem] leading-[1.08] tracking-[-0.03em] text-ink sm:text-5xl md:text-6xl lg:text-[4.35rem] lg:leading-[1.05]"
             >
-              {content.title}
+              <TwoToneTitle text={content.title} />
             </h1>
           </Reveal>
           <Reveal delay={0.1}>

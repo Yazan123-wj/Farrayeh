@@ -4,6 +4,8 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/animations/Reveal";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
+import { CornerFrame } from "@/components/ui/CornerFrame";
 import type { AttorneyPageContent } from "@/content/types";
 
 interface AttorneyHeroProps {
@@ -13,7 +15,7 @@ interface AttorneyHeroProps {
 export function AttorneyHero({ content }: AttorneyHeroProps) {
   return (
     <section
-      className="overflow-x-clip bg-[#FBFBF9] pt-10 md:pt-12 lg:pt-14"
+      className="overflow-x-clip bg-paper pb-4 pt-10 md:pt-12 lg:pt-14"
       aria-labelledby="attorney-heading"
     >
       <Container>
@@ -27,7 +29,7 @@ export function AttorneyHero({ content }: AttorneyHeroProps) {
                 id="attorney-heading"
                 className="font-display text-[2.75rem] leading-[1.08] tracking-[-0.03em] text-ink sm:text-5xl md:text-6xl lg:text-[4.35rem] lg:leading-[1.05]"
               >
-                {content.name}
+                <TwoToneTitle text={content.name} />
               </h1>
             </Reveal>
 
@@ -51,9 +53,13 @@ export function AttorneyHero({ content }: AttorneyHeroProps) {
             </div>
           </div>
 
-          <Reveal delay={0.12} variant="clip" y={48}>
+          <Reveal
+            delay={0.12}
+            y={48}
+            className="relative isolate w-full max-w-md lg:ml-auto lg:max-w-none"
+          >
             <div
-              className="relative aspect-[3/4] w-full max-w-md overflow-hidden rounded-[2px] lg:ml-auto lg:max-w-none"
+              className="relative aspect-[3/4] overflow-hidden"
               title={content.image.label}
             >
               <Image
@@ -65,6 +71,7 @@ export function AttorneyHero({ content }: AttorneyHeroProps) {
                 className="object-cover object-top grayscale"
               />
             </div>
+            <CornerFrame />
           </Reveal>
         </div>
       </Container>

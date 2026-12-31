@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 
+const logoSize = { width: 838, height: 324 };
+
 interface LogoProps {
   primary?: string;
   secondary?: string;
   className?: string;
-  /** Use white transparent logo on dark / blue surfaces */
+  /** Lighter lettering of the same mark, for the black footer */
   inverted?: boolean;
 }
 
@@ -23,18 +25,22 @@ export function Logo({
       aria-label={`${primary} ${secondary} home`}
     >
       <Image
-        src={inverted ? "/farrayeh-logo-on-dark.png" : "/farrayeh-logo-nav.png"}
-        alt={`${primary} — ${secondary}`}
-        width={480}
-        height={160}
-        className="h-8 w-auto bg-transparent object-contain md:h-9"
-        priority={!inverted}
+        src={inverted ? "/farrayeh-logo-footer.png" : "/farrayeh-logo.png"}
+        alt="Farrayeh — Advocates & Legal Consultants"
+        width={logoSize.width}
+        height={logoSize.height}
+        unoptimized
+        className={cn(
+          "w-auto bg-transparent object-contain",
+          inverted ? "h-12 md:h-14" : "h-11 md:h-12",
+        )}
+        fetchPriority={inverted ? undefined : "high"}
       />
     </Link>
   );
 }
 
-/** Compact logo — pass `onDark` for blue/black panels (no CSS invert hacks) */
+/** Logo used inside page sections. `onDark` is the white lettering for blue panels. */
 export function LogoMark({
   className,
   onDark = false,
@@ -44,11 +50,12 @@ export function LogoMark({
 }) {
   return (
     <Image
-      src={onDark ? "/farrayeh-logo-on-dark.png" : "/farrayeh-logo-nav.png"}
+      src={onDark ? "/farrayeh-logo-on-dark.png" : "/farrayeh-logo.png"}
       alt=""
-      width={480}
-      height={160}
-      className={cn("h-9 w-auto bg-transparent object-contain", className)}
+      width={logoSize.width}
+      height={logoSize.height}
+      unoptimized
+      className={cn("h-12 w-auto bg-transparent object-contain", className)}
       aria-hidden
     />
   );

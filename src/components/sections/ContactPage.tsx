@@ -3,7 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/animations/Reveal";
+import { fieldClass } from "@/components/ui/FormField";
 import { cn } from "@/lib/cn";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { ContactPageContent } from "@/content/types";
 
 interface ContactFormProps {
@@ -40,10 +42,7 @@ function UnderlineField({
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={cn(
-          "mt-3 w-full border-0 border-b border-ink/15 bg-transparent pb-3 text-[15px] text-ink outline-none transition-colors",
-          "placeholder:text-muted/70 focus:border-accent",
-        )}
+        className={fieldClass}
       />
     </label>
   );
@@ -114,16 +113,13 @@ export function ContactForm({ content }: ContactFormProps) {
             placeholder={content.fields.message.placeholder}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className={cn(
-              "mt-3 w-full resize-y border-0 border-b border-ink/15 bg-transparent pb-3 text-[15px] text-ink outline-none transition-colors",
-              "placeholder:text-muted/70 focus:border-accent",
-            )}
+            className={cn(fieldClass, "resize-y")}
           />
         </label>
 
         <button
           type="submit"
-          className="btn-shine mt-10 w-full rounded-[6px] bg-ink px-7 py-4 text-[15px] font-medium text-white transition-colors hover:bg-accent md:mt-12 md:py-[1.15rem]"
+          className="btn-shine mt-10 w-full rounded-[6px] bg-navy px-7 py-4 text-[15px] font-medium text-white transition-colors hover:bg-ink md:mt-12 md:py-[1.15rem]"
         >
           {content.submitLabel}
         </button>
@@ -141,7 +137,7 @@ export function ContactForm({ content }: ContactFormProps) {
 export function ContactHero({
   content,
 }: {
-  content: ContactPageContent["hero"];
+  content: Pick<ContactPageContent["hero"], "label" | "title" | "description">;
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
@@ -150,7 +146,7 @@ export function ContactHero({
           {content.label}
         </p>
         <h1 className="font-display text-[2.75rem] leading-[1.08] tracking-[-0.03em] text-ink sm:text-5xl md:text-6xl lg:text-[4.35rem] lg:leading-[1.05]">
-          {content.title}
+          <TwoToneTitle text={content.title} />
         </h1>
       </Reveal>
       <Reveal delay={0.1}>
@@ -169,7 +165,7 @@ export function ContactMap({
 }) {
   return (
     <section
-      className="bg-[#FBFBF9] pb-16 pt-16 md:pb-24 md:pt-20 lg:pb-28 lg:pt-24"
+      className="bg-paper pb-16 pt-16 md:pb-24 md:pt-20 lg:pb-28 lg:pt-24"
       aria-labelledby="location-heading"
     >
       <Container>
@@ -182,7 +178,7 @@ export function ContactMap({
               id="location-heading"
               className="font-display text-3xl tracking-tight text-ink md:text-4xl lg:text-[2.75rem]"
             >
-              {content.title}
+              <TwoToneTitle text={content.title} />
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-muted md:text-base">
               {content.address}
@@ -191,7 +187,7 @@ export function ContactMap({
         </Reveal>
 
         <Reveal delay={0.1} variant="clip" y={40}>
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-[#e5e5e5] md:aspect-[2.2/1]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-border md:aspect-[2.2/1]">
             <iframe
               title={`Map — ${content.address}`}
               src={content.mapEmbedUrl}

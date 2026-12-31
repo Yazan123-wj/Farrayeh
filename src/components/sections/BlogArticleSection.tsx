@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/animations/Reveal";
 import { ParallaxImage } from "@/components/animations/ParallaxImage";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { BlogArticle } from "@/content/types";
 
 interface BlogArticleSectionProps {
@@ -10,7 +11,7 @@ interface BlogArticleSectionProps {
 export function BlogArticleSection({ article }: BlogArticleSectionProps) {
   return (
     <article
-      className="bg-[#FBFBF9] pt-14 md:pt-[4.5rem] lg:pt-20"
+      className="bg-paper pt-14 md:pt-[4.5rem] lg:pt-20"
       aria-labelledby="article-heading"
     >
       <Container>
@@ -22,7 +23,7 @@ export function BlogArticleSection({ article }: BlogArticleSectionProps) {
             id="article-heading"
             className="font-display max-w-[18ch] text-[2.5rem] leading-[1.1] tracking-[-0.03em] text-ink sm:text-5xl md:text-6xl lg:text-[3.75rem] lg:leading-[1.05]"
           >
-            {article.title}
+            <TwoToneTitle text={article.title} />
           </h1>
         </Reveal>
 

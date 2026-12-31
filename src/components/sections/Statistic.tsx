@@ -1,49 +1,37 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/animations/Reveal";
 import { StatCounter } from "@/components/animations/StatCounter";
-import { StatisticParallaxMedia } from "@/components/sections/StatisticParallaxMedia";
-import { cn } from "@/lib/cn";
+import { ParallaxImage } from "@/components/animations/ParallaxImage";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
+import { CornerFrame } from "@/components/ui/CornerFrame";
 import type { StatisticContent } from "@/content/types";
 
 interface StatisticProps {
   content: StatisticContent;
-  /** Soft brand accent on the section label — used on About */
-  accentLabel?: boolean;
 }
 
-/**
- * Statistic split matching reference layout:
- * - Spaced below the hero
- * - Image right edge sits on the page margin (not screen edge)
- * - Image has 0 padding around it, sharp corners
- * - Full viewport height
- */
-export function Statistic({ content, accentLabel = false }: StatisticProps) {
+/** Statistic — grey background, raised figures, line between text and image. */
+export function Statistic({ content }: StatisticProps) {
   return (
     <section
-      className="bg-[#FBFBF9] pt-16 md:pt-24 lg:pt-28"
+      className="bg-card py-16 md:py-24"
       aria-labelledby="statistic-heading"
     >
       {/* Same horizontal gutters as nav / hero text */}
       <div className="px-12 sm:px-16 md:px-20 lg:px-28">
-        <div className="grid min-h-[calc(100svh-4.75rem)] items-stretch gap-10 lg:grid-cols-2 lg:gap-12 xl:gap-16">
+        <div className="grid lg:min-h-[min(calc(100svh-14rem),760px)] items-stretch gap-10 lg:grid-cols-[1fr_1px_1fr] lg:gap-12 xl:gap-16">
           {/* Left — copy */}
-          <div className="flex flex-col justify-between py-2 lg:py-6">
+          <div className="flex flex-col justify-center">
             <div>
               <Reveal>
-                <SectionLabel
-                  className={cn(
-                    "mb-5 md:mb-6",
-                    accentLabel && "text-accent",
-                  )}
-                >
+                <SectionLabel className="mb-5 md:mb-6">
                   {content.label}
                 </SectionLabel>
                 <h2
                   id="statistic-heading"
                   className="font-display max-w-xl text-3xl leading-[1.12] tracking-[-0.02em] text-ink md:text-4xl lg:text-[2.85rem] xl:text-[3.15rem]"
                 >
-                  {content.title}
+                  <TwoToneTitle text={content.title} />
                 </h2>
               </Reveal>
 
@@ -54,9 +42,13 @@ export function Statistic({ content, accentLabel = false }: StatisticProps) {
               </Reveal>
             </div>
 
-            <div className="mt-12 grid max-w-xl grid-cols-2 gap-8 md:mt-16 md:gap-12 lg:mt-10">
+            <div className="mt-10 grid max-w-xl grid-cols-2 gap-4 md:mt-12 md:gap-6">
               {content.metrics.map((metric, i) => (
-                <Reveal key={metric.id} delay={0.12 + i * 0.08}>
+                <Reveal
+                  key={metric.id}
+                  delay={0.12 + i * 0.08}
+                  className="bg-white p-5 shadow-soft md:p-8"
+                >
                   <p className="text-sm text-muted md:text-[15px]">
                     {metric.label}
                   </p>
@@ -74,13 +66,21 @@ export function Statistic({ content, accentLabel = false }: StatisticProps) {
             </div>
           </div>
 
+          {/* Dividing line between text and image */}
+          <Reveal variant="clip" className="hidden bg-ink/40 lg:block">
+            <span className="block h-full" aria-hidden />
+          </Reveal>
+
           {/* Right — image fills cell, right edge = page margin, 0 space around */}
-          <div
-            className="relative min-h-[420px] w-full lg:min-h-full"
-            title={content.image.label}
-          >
-            <StatisticParallaxMedia asset={content.image} />
-          </div>
+          <Reveal className="relative isolate min-h-[420px] w-full shadow-soft lg:min-h-full">
+            <ParallaxImage
+              asset={content.image}
+              className="absolute inset-0"
+              curtain={false}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+            <CornerFrame />
+          </Reveal>
         </div>
       </div>
     </section>

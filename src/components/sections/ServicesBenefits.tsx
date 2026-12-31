@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { Reveal } from "@/components/animations/Reveal";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { ServicesBenefitsContent } from "@/content/types";
 
 interface ServicesBenefitsProps {
@@ -23,8 +24,8 @@ export function ServicesBenefits({
       id="benefits"
       className={
         curtain
-          ? "relative z-10 -mb-[100svh] bg-[#FBFBF9] py-16 md:py-24 lg:py-28"
-          : "bg-[#FBFBF9] py-16 md:py-24 lg:py-28"
+          ? "relative z-10 -mb-[100svh] bg-paper py-16 md:py-24 lg:py-28"
+          : "bg-paper py-16 md:py-24 lg:py-28"
       }
       aria-labelledby="benefits-heading"
     >
@@ -43,7 +44,7 @@ export function ServicesBenefits({
                 id="benefits-heading"
                 className="font-display max-w-xl text-4xl leading-[1.12] tracking-[-0.02em] text-ink md:text-5xl lg:text-[3.25rem]"
               >
-                {content.title}
+                <TwoToneTitle text={content.title} />
               </h2>
             </Reveal>
             <Reveal delay={0.12}>
@@ -79,7 +80,7 @@ export function ServicesBenefits({
                   .filter(Boolean)
                   .join(" ")}
               >
-                <article className="flex h-full min-h-[340px] flex-col rounded-[2px] border border-[#e5e5e5] bg-[#FBFBF9] p-6 md:min-h-[400px] md:p-7 lg:min-h-[440px] lg:p-8">
+                <article className="flex h-full min-h-[340px] flex-col rounded-[2px] border border-border bg-paper p-6 md:min-h-[400px] md:p-7 lg:min-h-[440px] lg:p-8">
                   <div>
                     <ServiceIcon
                       name={item.icon}

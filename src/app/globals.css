@@ -1,16 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Brand */
-  --color-accent: #0096ff;
-  --color-accent-hover: #007adb;
+  /* Brand — sampled from the official logo */
+  --color-accent: #0b3979;
+  --color-accent-hover: #082c5c;
+  --color-accent-light: #9eb6d6;
+  --color-navy: #0b3979;
   --color-ink: #0a0a0a;
   --color-white: #ffffff;
-  --color-card: #f3f1ec;
-  --color-card-alt: #efede8;
-  --color-muted: #6b6b6b;
-  --color-muted-light: #8a8a8a;
-  --color-border: #e8e6e1;
+  /* Greys — logo grey, with lighter steps for surfaces */
+  --color-paper: #f8f9fa;
+  --color-card: #e4e8eb;
+  --color-card-alt: #d9dee2;
+  --color-muted: #484747;
+  --color-muted-light: #8b96a1;
+  --color-border: #d3d9de;
+
+  --shadow-soft: 0 22px 50px -22px rgb(10 10 10 / 0.35);
 
   /* Fonts */
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -45,7 +51,7 @@
   }
 
   body {
-    background: #fbfbf9;
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

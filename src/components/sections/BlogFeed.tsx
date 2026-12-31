@@ -2,6 +2,8 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { TextLink } from "@/components/ui/TextLink";
 import { Reveal, StaggerReveal } from "@/components/animations/Reveal";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
+import { CornerFrame } from "@/components/ui/CornerFrame";
 import type { BlogPost } from "@/content/types";
 
 interface BlogFeedProps {
@@ -11,23 +13,23 @@ interface BlogFeedProps {
 
 export function BlogFeed({ featured, posts }: BlogFeedProps) {
   return (
-    <section
-      className="bg-[#FBFBF9] pb-16 md:pb-24 lg:pb-28"
-      aria-label="Articles"
-    >
+    <section className="bg-paper pb-16 md:pb-24 lg:pb-28" aria-label="Articles">
       <Container>
         {/* Featured post — large horizontal layout */}
         <Reveal variant="up" y={40}>
           <article className="group grid gap-8 md:grid-cols-2 md:gap-10 lg:gap-14">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] md:aspect-auto md:min-h-[340px] lg:min-h-[400px]">
-              <Image
-                src={featured.image.src}
-                alt={featured.image.alt}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                priority
-              />
+            <div className="relative isolate">
+              <div className="relative aspect-[16/10] h-full overflow-hidden md:aspect-auto md:min-h-[340px] lg:min-h-[400px]">
+                <Image
+                  src={featured.image.src}
+                  alt={featured.image.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  priority
+                />
+              </div>
+              <CornerFrame />
             </div>
 
             <div className="flex flex-col justify-center">
@@ -41,7 +43,7 @@ export function BlogFeed({ featured, posts }: BlogFeedProps) {
                 ) : null}
               </div>
               <h2 className="font-display mt-4 text-3xl leading-[1.15] tracking-[-0.02em] text-ink md:mt-5 md:text-4xl lg:text-[2.75rem]">
-                {featured.title}
+                <TwoToneTitle text={featured.title} />
               </h2>
               <p className="mt-4 max-w-md text-[15px] leading-[1.7] text-muted md:mt-5 md:text-base">
                 {featured.excerpt}
@@ -77,7 +79,9 @@ export function BlogFeed({ featured, posts }: BlogFeedProps) {
 
               <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
                 {post.date ? <time>{post.date}</time> : null}
-                {post.date && post.categories[0] ? <span aria-hidden>·</span> : null}
+                {post.date && post.categories[0] ? (
+                  <span aria-hidden>·</span>
+                ) : null}
                 {post.categories[0] ? <span>{post.categories[0]}</span> : null}
               </div>
 

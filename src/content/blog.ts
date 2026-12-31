@@ -1,89 +1,20 @@
+import { siteFooter as footer, siteNav as nav } from "./site";
 import type {
   BlogArticle,
   BlogArticlePageContent,
   BlogPageContent,
   BlogPost,
   CtaContent,
-  FooterContent,
-  SiteNav,
 } from "./types";
 
-const nav: SiteNav = {
-  logo: {
-    primary: "Farrayeh",
-    secondary: "Law",
-  },
-  menuLabel: "Menu",
-  cta: { label: "Get In Touch", href: "/contact" },
-  groups: [
-    {
-      title: "Explore",
-      links: [
-        { label: "Home", href: "/" },
-        { label: "Services", href: "/services" },
-        { label: "About", href: "/about" },
-        { label: "Attorney", href: "/attorney" },
-      ],
-    },
-    {
-      title: "Resources",
-      links: [
-        { label: "Blog", href: "/blog" },
-        { label: "Book a consultation", href: "/contact" },
-        { label: "Contact", href: "/contact" },
-      ],
-    },
-  ],
-  featuredImage: {
-    label: "Menu — Farrayeh Law reception desk",
-    src: "/images/reception.png",
-    alt: "Farrayeh Law office reception desk and lobby",
-    width: 1800,
-    height: 1000,
-  },
-};
-
-const footer: FooterContent = {
-  logo: {
-    primary: "Farrayeh",
-    secondary: "Law",
-  },
-  tagline:
-    "Innovative strategies paired with outstanding service. Our expertise and talent are tailored to meet your evolving needs.",
-  copyright: "Copyright © 2025",
-  wordmark: "Farrayeh law firm",
-  columns: [
-    {
-      title: "Explore",
-      links: [
-        { label: "Home", href: "/" },
-        { label: "Services", href: "/services" },
-        { label: "About", href: "/about" },
-        { label: "Attorney", href: "/attorney" },
-      ],
-    },
-    {
-      title: "Resources",
-      links: [
-        { label: "Blog", href: "/blog" },
-        { label: "Book a consultation", href: "/contact" },
-      ],
-    },
-    {
-      title: "Contact",
-      links: [{ label: "Contact", href: "/contact" }],
-    },
-  ],
-};
-
 const cta: CtaContent = {
-  title: "Get in Touch",
+  title: "Get *in Touch*",
   description:
     "You can also reach out directly through our website — we’re ready to help with your next step.",
   cta: { label: "Contact Us", href: "/contact" },
   image: {
-    label: "Blog CTA — Farrayeh Law rooftop",
-    src: "/images/rooftop.png",
+    label: "Blog CTA — Rooftop patio overlooking the city",
+    src: "/images/rooftop.webp",
     alt: "Rooftop patio overlooking the city",
     width: 1800,
     height: 1000,
@@ -100,8 +31,8 @@ const listingPosts: BlogPost[] = [
       "What to look for before you sign — and when to ask for a second opinion.",
     href: "/blog/contracts",
     image: {
-      label: "Blog — statue of a person reading",
-      src: "/images/statue-reader.png",
+      label: "Blog — Bronze statue of a person reading a book",
+      src: "/images/statue-reader.webp",
       alt: "Bronze statue of a person reading a book",
       width: 900,
       height: 900,
@@ -116,9 +47,9 @@ const listingPosts: BlogPost[] = [
       "Clear answers to common questions about representation and next steps.",
     href: "/blog/rights",
     image: {
-      label: "Blog — justice scales",
-      src: "/images/scales.png",
-      alt: "Justice scales on a shelf at Farrayeh Law",
+      label: "Blog — Statue of Lady Justice holding scales",
+      src: "/images/lady-justice.webp",
+      alt: "Statue of Lady Justice holding scales",
       width: 900,
       height: 900,
     },
@@ -132,9 +63,9 @@ const listingPosts: BlogPost[] = [
       "Documents and decisions that help your consultation start on solid ground.",
     href: "/blog/family",
     image: {
-      label: "Blog — lounge at Farrayeh Law",
-      src: "/images/lounge.png",
-      alt: "Modern lounge seating inside the Farrayeh Law office",
+      label: "Blog — Seating beneath calligraphy art at Farrayeh Law",
+      src: "/images/calligraphy.webp",
+      alt: "Seating beneath calligraphy art at Farrayeh Law",
       width: 900,
       height: 900,
     },
@@ -148,9 +79,9 @@ const listingPosts: BlogPost[] = [
       "How a structured approach keeps your matter moving without unnecessary stress.",
     href: "/blog/claims",
     image: {
-      label: "Blog — security room",
-      src: "/images/security-room.png",
-      alt: "Office room with artwork and security monitors",
+      label: "Blog — Scales and gavel on a courtroom desk",
+      src: "/images/courtroom.webp",
+      alt: "Scales and gavel on a courtroom desk",
       width: 900,
       height: 900,
     },
@@ -164,9 +95,9 @@ const listingPosts: BlogPost[] = [
       "Key clauses that protect you in leases, sales, and related transactions.",
     href: "/blog/property",
     image: {
-      label: "Blog — calligraphy wall art",
-      src: "/images/calligraphy.png",
-      alt: "Wall art with Arabic calligraphy and scales of justice",
+      label: "Blog — Modern building facade against a clear sky",
+      src: "/images/facade.webp",
+      alt: "Modern building facade against a clear sky",
       width: 900,
       height: 900,
     },
@@ -182,9 +113,9 @@ const featuredPost: BlogPost = {
     "A clear starting point for choosing the right counsel and knowing what to expect in your first consultation.",
   href: "/blog/understanding-legal-needs",
   image: {
-    label: "Featured — Farrayeh Law entrance",
-    src: "/images/entrance.png",
-    alt: "Entrance to the Farrayeh Law office",
+    label: "Featured — Courthouse pediment and columns",
+    src: "/images/courthouse.webp",
+    alt: "Courthouse pediment and columns",
     width: 1600,
     height: 1000,
   },
@@ -413,7 +344,7 @@ export async function getBlogContent(): Promise<BlogPageContent> {
     nav,
     hero: {
       label: "Blog and Articles",
-      title: "Latest insights and tips",
+      title: "Latest *insights and tips*",
       description:
         "Practical guidance on legal matters, client rights, and how to move forward with clarity.",
     },
@@ -421,7 +352,7 @@ export async function getBlogContent(): Promise<BlogPageContent> {
     posts: listingPosts,
     benefits: {
       label: "Benefits",
-      title: "Discover our benefits",
+      title: "Discover *our benefits*",
       description:
         "Secure counsel with clear timelines and tailored options. Enjoy the flexibility of guidance shaped around your needs.",
       cta: { label: "Contact Us", href: "/contact" },
@@ -480,7 +411,7 @@ export async function getBlogArticle(
     article,
     related: {
       label: "Blog",
-      title: "Legal insights and tips",
+      title: "Legal *insights and tips*",
       viewAll: { label: "View All", href: "/blog" },
       posts: relatedPool.slice(0, 3),
     },

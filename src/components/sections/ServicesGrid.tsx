@@ -13,7 +13,7 @@ export function ServicesGrid({ items }: ServicesGridProps) {
   return (
     <section
       id="services-grid"
-      className="bg-[#FBFBF9] py-16 md:py-24 lg:py-28"
+      className="bg-paper py-16 md:py-24 lg:py-28"
       aria-label="Our services"
     >
       <Container>

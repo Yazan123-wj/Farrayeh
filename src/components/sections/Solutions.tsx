@@ -7,6 +7,8 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/animations/Reveal";
 import { ParallaxImage } from "@/components/animations/ParallaxImage";
 import { cn } from "@/lib/cn";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
+import { CornerFrame } from "@/components/ui/CornerFrame";
 import type { SolutionsContent } from "@/content/types";
 
 interface SolutionsProps {
@@ -19,7 +21,7 @@ export function Solutions({ content }: SolutionsProps) {
   return (
     <section
       id="solutions"
-      className="relative z-10 bg-[#FBFBF9] py-16 md:py-20 lg:py-24"
+      className="relative z-10 bg-paper py-16 md:py-20 lg:py-24"
       aria-labelledby="solutions-heading"
     >
       <Container>
@@ -35,7 +37,7 @@ export function Solutions({ content }: SolutionsProps) {
                 id="solutions-heading"
                 className="font-display max-w-2xl text-3xl leading-[1.15] tracking-[-0.02em] text-ink md:text-4xl lg:text-[2.75rem]"
               >
-                {content.title}
+                <TwoToneTitle text={content.title} />
               </h2>
             </Reveal>
             <div className="mt-7 md:mt-8">
@@ -52,7 +54,7 @@ export function Solutions({ content }: SolutionsProps) {
         </div>
 
         {/* Accordion panel + matching-height image */}
-        <div className="grid items-stretch gap-4 lg:grid-cols-[0.65fr_1.35fr] lg:gap-5">
+        <div className="grid items-stretch gap-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-12">
           <Reveal className="h-full" variant="scale" y={48}>
             <div className="flex h-full min-h-[420px] flex-col justify-between bg-card p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_22px_44px_-24px_rgba(10,10,10,0.22)] md:min-h-[480px] md:p-9 lg:p-10">
               <ul className="space-y-1">
@@ -119,14 +121,16 @@ export function Solutions({ content }: SolutionsProps) {
             </div>
           </Reveal>
 
-          <div className="min-h-[320px] lg:min-h-full">
+          <Reveal className="relative isolate min-h-[320px] lg:min-h-full">
             <ParallaxImage
               asset={content.image}
               className="h-full min-h-[320px] w-full rounded-none lg:min-h-full"
               speed={10}
+              curtain={false}
               sizes="(max-width: 1024px) 100vw, 55vw"
             />
-          </div>
+            <CornerFrame />
+          </Reveal>
         </div>
       </Container>
     </section>

@@ -3,49 +3,45 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { CheckIcon } from "@/components/ui/CheckIcon";
 import { Reveal } from "@/components/animations/Reveal";
 import { ParallaxImage } from "@/components/animations/ParallaxImage";
-import { cn } from "@/lib/cn";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
+import { CornerFrame } from "@/components/ui/CornerFrame";
 import type { TrustContent } from "@/content/types";
 
 interface TrustProps {
   content: TrustContent;
-  /** Soft brand accent on the section label — used on About */
-  accentLabel?: boolean;
 }
 
-export function Trust({ content, accentLabel = false }: TrustProps) {
+export function Trust({ content }: TrustProps) {
   return (
     <section
       id="trust"
-      className="bg-[#FBFBF9] py-12 md:py-16 lg:py-16"
+      className="bg-paper py-12 md:py-16 lg:py-16"
       aria-labelledby="trust-heading"
     >
       <Container>
         <div className="grid items-stretch gap-8 lg:grid-cols-2 lg:gap-12 xl:gap-14">
-          <div className="relative">
+          <Reveal className="relative isolate">
             <ParallaxImage
               asset={content.image}
               className="h-[760px] w-full rounded-none"
               speed={12}
+              curtain={false}
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
-          </div>
+            <CornerFrame />
+          </Reveal>
 
           <div className="flex flex-col justify-between gap-10 py-1 lg:gap-0">
             <div>
               <Reveal>
-                <SectionLabel
-                  className={cn(
-                    "mb-5 md:mb-6",
-                    accentLabel && "text-accent",
-                  )}
-                >
+                <SectionLabel className="mb-5 md:mb-6">
                   {content.label}
                 </SectionLabel>
                 <h2
                   id="trust-heading"
                   className="font-display text-4xl leading-[1.1] tracking-[-0.02em] text-ink md:text-5xl lg:text-[3.35rem]"
                 >
-                  {content.title}
+                  <TwoToneTitle text={content.title} />
                 </h2>
               </Reveal>
 

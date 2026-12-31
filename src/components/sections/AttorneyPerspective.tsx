@@ -10,7 +10,7 @@ export function AttorneyPerspective({ content }: AttorneyPerspectiveProps) {
   return (
     <section
       id="perspective"
-      className="bg-[#FBFBF9] py-16 md:py-24 lg:py-28"
+      className="bg-paper py-16 md:py-24 lg:py-28"
       aria-labelledby="perspective-heading"
     >
       <Container>

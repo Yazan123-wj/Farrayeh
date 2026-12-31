@@ -96,12 +96,12 @@ export function PageLoader() {
     >
       <div
         data-curtain-top
-        className="absolute inset-x-0 top-0 z-[1] h-[50.5%] bg-[#FBFBF9]"
+        className="absolute inset-x-0 top-0 z-[1] h-[50.5%] bg-paper"
         aria-hidden
       />
       <div
         data-curtain-bot
-        className="absolute inset-x-0 bottom-0 z-[1] h-[50.5%] bg-[#FBFBF9]"
+        className="absolute inset-x-0 bottom-0 z-[1] h-[50.5%] bg-paper"
         aria-hidden
       />
 

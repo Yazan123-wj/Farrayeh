@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { LogoMark } from "@/components/ui/Logo";
 import { useReducedMotion } from "@/lib/motion";
+import { TwoToneTitle } from "@/components/ui/TwoToneTitle";
 import type { CtaContent } from "@/content/types";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -89,19 +90,19 @@ export function AboutCTA({ content }: AboutCTAProps) {
           />
         </div>
       </div>
-      <div className="absolute inset-0 bg-ink/25" aria-hidden />
+      <div className="absolute inset-0 bg-ink/10" aria-hidden />
 
       <Container className="relative z-10 flex min-h-[85svh] items-end py-16 md:min-h-svh md:items-center md:py-0">
         <div
           ref={panelRef}
-          className="w-full max-w-md bg-[#0057b8] p-8 text-white will-change-transform sm:p-10 md:p-12"
+          className="w-full max-w-md bg-accent-hover p-8 text-white will-change-transform sm:p-10 md:p-12"
         >
-          <LogoMark onDark className="mb-8 h-9 w-auto" />
+          <LogoMark onDark className="mb-8 h-12 w-auto" />
           <h2
             id="about-cta-heading"
             className="font-display text-3xl tracking-tight text-white md:text-4xl lg:text-[2.75rem]"
           >
-            {content.title}
+            <TwoToneTitle text={content.title} onDark />
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-white md:text-base">
             {content.description}
@@ -112,7 +113,6 @@ export function AboutCTA({ content }: AboutCTAProps) {
               variant="onAccent"
               size="md"
               reveal={false}
-              className="bg-white text-ink hover:bg-ink hover:text-white"
             >
               {content.cta.label}
             </Button>
